@@ -1,0 +1,19 @@
+modules:
+  jira:adminPage:
+  - key: custom-hierarchy-manager-hello-world-project-page
+    resource: main
+    resolver:
+      function: resolver
+    title: custom-hierarchy-manager
+  function:
+  - key: resolver
+    handler: index.handler
+resources:
+- key: main
+  path: static/hello-world/build
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/1e2dbf55-3d5d-4bdf-8f95-09b04ff6717d
