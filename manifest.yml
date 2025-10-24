@@ -4,16 +4,47 @@ modules:
     resource: main
     resolver:
       function: resolver
-    title: custom-hierarchy-manager
+    title: custom-hierarchy1
   function:
   - key: resolver
     handler: index.handler
+
+  jira:customField:
+  - key: customfield1-custom-field-ui-kit-2-hello-world
+    name: Customfield1
+    description: A hello world custom field.
+    type: string
+    view:
+      render: native
+      resource: index
+      experience:
+      - issue-view
+      - portal-view
+    edit:
+      resource: edit
+      render: native
+      isInline: true
+      experience:
+      - issue-create
+      - issue-transition
+      - issue-view
+      - portal-request
+
 resources:
 - key: main
   path: static/hello-world/build
+- key: index
+  path: src/frontend/index.jsx
+- key: edit
+  path: src/frontend/edit.jsx
 app:
   runtime:
     name: nodejs22.x
     memoryMB: 256
     architecture: arm64
-  id: ari:cloud:ecosystem::app/1e2dbf55-3d5d-4bdf-8f95-09b04ff6717d
+  id: ari:cloud:ecosystem::app/c0ed6d99-cc43-4dde-b115-f06beb4559ef
+
+permissions:
+  scopes:
+  - read:jira-work
+  - read:jira-user
